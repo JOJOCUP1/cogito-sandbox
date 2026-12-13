@@ -1,0 +1,18 @@
+services:
+  cogito:
+    build: .
+    stdin_open: true
+    tty: true
+    environment:
+      OLLAMA_URL: http://host.docker.internal:11434/api/chat
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - cogito_data:/agent          # agent code, versions/, memory - only inside Docker
+    mem_limit: 4g
+    cpus: 2
+    pids_limit: 256
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  cogito_data:
